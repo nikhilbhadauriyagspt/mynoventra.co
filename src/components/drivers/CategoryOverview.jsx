@@ -1,82 +1,88 @@
 import React from "react";
-import { Monitor, Wifi, Printer, Volume2 } from "lucide-react";
+import { Monitor, Wifi, Printer, Volume2, Usb, HardDrive } from "lucide-react";
 
 const CategoryOverview = () => {
   const items = [
     {
-      icon: <Monitor size={34} />,
+      icon: <Monitor size={38} />,
       title: "Display & Graphics",
-      text: "Learn how display drivers help your screen show clear visuals, proper resolution and smooth movement.",
+      text: "Learn how display drivers help your screen show clear visuals, proper resolution, and smooth movement.",
     },
     {
-      icon: <Wifi size={34} />,
+      icon: <Wifi size={38} />,
       title: "WiFi & Network",
-      text: "Understand how network drivers help your laptop connect with internet, routers.",
+      text: "Understand how network drivers help your laptop connect with internet, routers, and wireless devices.",
     },
     {
-      icon: <Printer size={34} />,
+      icon: <Printer size={38} />,
       title: "Printer Connection",
       text: "Explore how printer drivers help your computer recognize printers and send print commands properly.",
     },
     {
-      icon: <Volume2 size={34} />,
+      icon: <Volume2 size={38} />,
       title: "Audio & Sound",
-      text: "Know how sound drivers support speakers, headphones, microphones.",
+      text: "Know how sound drivers support speakers, headphones, microphones, and everyday audio output.",
+    },
+    {
+      icon: <Usb size={38} />,
+      title: "USB & Bluetooth",
+      text: "Learn how connection drivers help external devices communicate with your computer correctly.",
+    },
+    {
+      icon: <HardDrive size={38} />,
+      title: "Storage Drivers",
+      text: "Understand how storage drivers support SSDs, hard drives, and system data access.",
     },
   ];
 
   return (
-    <section className="w-full bg-white font-['Poppins'] overflow-hidden py-24">
-      <div className="w-full px-6 md:px-12 lg:px-24 grid grid-cols-1 lg:grid-cols-[45%_55%] gap-14 items-center">
-        
-        {/* LEFT IMAGE AREA */}
-        <div className="relative min-h-[520px] flex items-center justify-center">
-          <div className="absolute w-[430px] h-[430px] rounded-full bg-[#e7f5ff]" />
-          <div className="absolute w-[330px] h-[330px] rounded-full border-[28px] border-[#1e3a8a]/15" />
+    <section
+      id="category"
+      className="w-full bg-white font-['Poppins'] overflow-hidden py-24 px-6"
+    >
+      <div className="max-w-[1500px] mx-auto">
 
-          <img
-            src="/graphics.avif"
-            alt="Driver learning"
-            width="720"
-            height="520"
-            className="relative z-10 w-full max-w-[720px] h-[520px] object-cover rounded-3xl shadow-xl"
-          />
-        </div>
-
-        {/* RIGHT CONTENT AREA */}
-        <div className="w-full max-w-[760px]">
-          <span className="text-[#1e3a8a] text-sm font-semibold tracking-wide">
-            Driver Learning
+        {/* Heading */}
+        <div className="text-center mb-16">
+          <span className="inline-flex items-center justify-center px-5 py-3 bg-[#1565C0] text-white text-[18px] font-medium rounded-[4px] shadow-md border border-white outline outline-1 outline-[#1565C0] mb-7">
+            Driver Topics
           </span>
 
-          <h2 className="text-[38px] md:text-[48px] font-semibold text-[#111827] mt-3 mb-5 leading-tight">
-            Learn the Main Driver Topics in One Simple Place
+          <h2 className="text-[38px] md:text-[40px] font-extrabold leading-[1.12] text-[#111]">
+            Explore Main{" "}
+            <span className="relative inline-block text-[#ff951c]">
+              Driver
+              <span className="absolute left-0 right-0 -bottom-2 h-[5px] bg-[#ff951c] rounded-full rotate-[-2deg]" />
+            </span>
+            <br />
+            Categories
           </h2>
+        </div>
 
-          <p className="text-[#525b64] text-[16px] leading-7 max-w-[680px] mb-10">
-            Learn Basics Hub explains driver topics in a clear and human way, so you
-            can understand how your computer works with screen, sound, internet,
-            printer and other connected devices.
-          </p>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-            {items.map((item, index) => (
-              <div key={index} className="flex gap-5">
-                <div className="w-[70px] h-[70px] rounded-2xl bg-[#e7f5ff] text-[#1e3a8a] flex items-center justify-center shrink-0">
-                  {item.icon}
-                </div>
-
-                <div>
-                  <h3 className="text-[#111827] text-[20px] font-semibold mb-2">
-                    {item.title}
-                  </h3>
-                  <p className="text-[#4b5563] text-[15px] leading-7">
-                    {item.text}
-                  </p>
-                </div>
+        {/* Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-7">
+          {items.map((item, index) => (
+            <div
+              key={index}
+              className="relative bg-white min-h-[160px] rounded-[12px] shadow-[0_8px_24px_rgba(0,0,0,0.08)] border-l-[6px] border-[#1565C0] px-8 py-8 flex items-center gap-7 hover:-translate-y-1 transition duration-300"
+            >
+              <div className="w-[92px] h-[92px] rounded-[4px] bg-[#f4f4f4] text-[#1565C0] flex items-center justify-center shrink-0">
+                {item.icon}
               </div>
-            ))}
-          </div>
+
+              <div>
+                <h3 className="text-[#111] text-[22px] font-bold mb-3">
+                  {item.title}
+                </h3>
+
+                <p className="text-[#6f6f6f] text-[16px] leading-7">
+                  {item.text}
+                </p>
+              </div>
+
+            
+            </div>
+          ))}
         </div>
 
       </div>

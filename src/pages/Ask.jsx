@@ -5,7 +5,7 @@ const Ask = () => {
   return (
     <div className="bg-[#fafbfc] min-h-screen relative font-['Poppins'] overflow-hidden">
       {/* Redesigned Ask Section Integration */}
-      <div className="pt-12">
+      <div >
         <AskSection />
       </div>
 

@@ -1,11 +1,24 @@
 import { useState, useEffect, useRef } from 'react';
 import {
-  Menu, X, ChevronDown, Search,
-  Cpu, Settings, Usb, ShieldCheck,
-  Monitor, Volume2, Wifi, HardDrive,
-  Keyboard, Printer, ScanLine, Webcam,
-  Tv, Mail, Phone, HelpCircle
+  Menu,
+  X,
+  ChevronDown,
+  Search,
+  Cpu,
+  Settings,
+  Usb,
+  ShieldCheck,
+  Monitor,
+  Volume2,
+  Wifi,
+  HardDrive,
+  Keyboard,
+  Printer,
+  ScanLine,
+  Webcam,
+  Tv,
 } from 'lucide-react';
+
 import { Link, useLocation } from 'react-router-dom';
 
 const services = [
@@ -83,6 +96,7 @@ const Header = () => {
 
   const dropdownRef = useRef(null);
   const searchRef = useRef(null);
+
   const location = useLocation();
 
   const navLinks = [
@@ -125,113 +139,106 @@ const Header = () => {
     };
 
     document.addEventListener('mousedown', handleClickOutside);
+
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
   useEffect(() => {
     setIsServicesOpen(false);
     setIsMenuOpen(false);
-    setIsSearchFocused(false);
     setSearchQuery('');
+    setIsSearchFocused(false);
   }, [location]);
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 font-['Poppins']">
-      {/* Top Bar */}
-      <div className="bg-[#1e3a8a] text-white py-2 px-6 md:px-14 flex justify-between items-center text-[12px] font-light">
-        <div className="flex items-center gap-6">
-          <a href="mailto:info@learnbasicshub.co" className="flex items-center gap-2 hover:text-blue-200 transition">
-            <Mail size={14} />
-            <span>info@learnbasicshub.co</span>
-          </a>
-        </div>
-        <div className="hidden md:flex items-center gap-6">
-          <Link to="/about" className="flex items-center gap-1 hover:text-blue-200 transition">
-            <HelpCircle size={14} />
-            <span>Get Info?</span>
-          </Link>
-        </div>
-      </div>
+    <header className="w-full bg-[#f5f5f5] border-b border-[#e5e5e5] font-['Poppins'] relative z-50">
+      <div className="max-w-[1600px] mx-auto px-6 lg:px-14">
+        <div className="h-[92px] flex items-center justify-between">
 
-      {/* Main Header */}
-      <div className="bg-white border-b border-zinc-200 shadow-sm py-4 px-6 md:px-14">
-        <div className="max-w-[1600px] mx-auto flex items-center justify-between gap-8">
-          
-          {/* Logo */}
+          {/* LEFT LOGO */}
           <Link to="/" className="flex items-center shrink-0">
             <img
               src="/logo-rok.avif"
-              alt="Learn Basics Hub"
-              width="161"
-              height="40"
-              className="h-9 md:h-9 w-auto object-contain"
+              alt="Charming Tutor"
+              className="h-10 md:h-16 w-auto object-contain"
             />
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-8 text-[14px] font-medium uppercase tracking-wide">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                to={link.path}
-                className={`transition ${
-                  location.pathname === link.path
-                    ? 'text-[#1e3a8a]'
-                    : 'text-zinc-600 hover:text-[#1e3a8a]'
-                }`}
-              >
-                {link.name}
-              </Link>
+          {/* DESKTOP NAVIGATION */}
+          <nav className="hidden xl:flex items-center gap-10">
+            {navLinks.map((link, index) => (
+              <div key={index} className="relative group">
+                <Link
+                  to={link.path}
+                  className={`flex items-center gap-1 text-[16px] font-medium transition ${
+                    location.pathname === link.path
+                      ? 'text-[#1565C0]'
+                      : 'text-[#1f1f1f] hover:text-[#1565C0]'
+                  }`}
+                >
+                  {link.name}
+
+                
+                </Link>
+              </div>
             ))}
 
+            {/* DRIVERS DROPDOWN */}
             <div className="relative" ref={dropdownRef}>
               <button
                 onClick={() => setIsServicesOpen(!isServicesOpen)}
-                className={`flex items-center gap-1 transition uppercase ${
-                  isServicesOpen ? 'text-[#1e3a8a]' : 'text-zinc-600 hover:text-[#1e3a8a]'
-                }`}
+                className="flex items-center gap-1 text-[16px] font-medium text-[#1f1f1f] hover:text-[#1565C0] transition"
               >
                 Drivers
                 <ChevronDown
-                  size={14}
-                  className={`transition-transform ${isServicesOpen ? 'rotate-180' : ''}`}
+                  size={16}
+                  className={`transition-transform duration-300 ${
+                    isServicesOpen ? 'rotate-180' : ''
+                  }`}
                 />
               </button>
 
               <div
-                className={`absolute top-full left-1/2 -translate-x-1/2 mt-5 w-[850px] bg-white border border-zinc-100 rounded-[12px] shadow-[0_20px_60px_rgba(0,0,0,0.1)] transition-all duration-300 overflow-hidden ${
+                className={`absolute top-full left-1/2 -translate-x-1/2 mt-6 w-[900px] bg-white rounded-[20px] border border-[#ececec] shadow-[0_20px_70px_rgba(0,0,0,0.08)] transition-all duration-300 overflow-hidden ${
                   isServicesOpen
                     ? 'opacity-100 visible translate-y-0'
-                    : 'opacity-0 invisible translate-y-3'
+                    : 'opacity-0 invisible translate-y-4'
                 }`}
               >
                 <div className="grid grid-cols-4 gap-8 p-8">
                   {services.map((service, idx) => (
                     <div key={idx}>
-                      <div className="mb-6">
-                        <h4 className="text-[12px] font-bold text-[#1e3a8a] mb-1 uppercase tracking-wider">
-                          {service.subtitle}
-                        </h4>
-                        <div className="h-0.5 w-8 bg-[#1e3a8a] rounded-full"></div>
-                      </div>
+                      <h4 className="text-[13px] font-bold uppercase tracking-wide text-[#1565C0] mb-5">
+                        {service.subtitle}
+                      </h4>
 
-                      <ul className="space-y-3.5">
+                      <div className="space-y-4">
                         {service.items.map((item, itemIdx) => {
-                          const ItemIcon = item.name === 'Bluetooth Driver' ? BluetoothIcon : item.icon;
+                          const ItemIcon =
+                            item.name === 'Bluetooth Driver'
+                              ? BluetoothIcon
+                              : item.icon;
 
                           return (
-                            <li key={itemIdx}>
-                              <Link
-                                to={item.path}
-                                className="group flex items-center gap-2.5 text-[13px] text-zinc-500 hover:text-[#1e3a8a] transition"
-                              >
-                                <ItemIcon size={14} className="text-zinc-300 group-hover:text-[#1e3a8a]" />
-                                <span>{item.name}</span>
-                              </Link>
-                            </li>
+                            <Link
+                              key={itemIdx}
+                              to={item.path}
+                              className="flex items-center gap-3 text-[14px] text-[#555] hover:text-[#1565C0] transition"
+                            >
+                              <div className="w-9 h-9 rounded-full bg-[#f5f0ff] flex items-center justify-center">
+                                <ItemIcon size={15} />
+                              </div>
+
+                              <div>
+                                <p className="font-medium">{item.name}</p>
+                                <p className="text-[11px] text-[#999]">
+                                  {item.desc}
+                                </p>
+                              </div>
+                            </Link>
                           );
                         })}
-                      </ul>
+                      </div>
                     </div>
                   ))}
                 </div>
@@ -239,122 +246,153 @@ const Header = () => {
             </div>
           </nav>
 
-          {/* Search Bar */}
-          <div className="hidden md:flex flex-1 max-w-[320px] relative" ref={searchRef}>
-            <div className="relative w-full">
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                onFocus={() => setIsSearchFocused(true)}
-                placeholder="Search topics..."
-                className="w-full bg-zinc-50 border border-zinc-200 rounded-full py-2 pl-10 pr-10 text-[13px] outline-none focus:border-[#1e3a8a] focus:bg-white transition"
-              />
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-zinc-400" size={15} />
-              {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700"
-                >
-                  <X size={14} />
-                </button>
-              )}
-            </div>
+          {/* RIGHT SIDE */}
+          <div className="flex items-center gap-6">
 
-            {/* Search Suggestions */}
+            {/* SEARCH */}
             <div
-              className={`absolute top-full left-0 w-full mt-3 bg-white border border-zinc-200 rounded-[12px] shadow-xl overflow-hidden transition-all duration-300 ${
-                isSearchFocused && suggestions.length > 0
-                  ? 'opacity-100 visible translate-y-0'
-                  : 'opacity-0 invisible translate-y-2'
-              }`}
+              className="hidden md:flex relative"
+              ref={searchRef}
             >
-              <div className="p-2">
-                {suggestions.map((item, idx) => {
-                  const ItemIcon = item.icon === 'Bluetooth' ? BluetoothIcon : item.icon;
-                  return (
-                    <Link
-                      key={idx}
-                      to={item.path}
-                      className="flex items-center gap-3 p-3 rounded-[8px] hover:bg-zinc-50 transition"
-                    >
-                      <div className="w-8 h-8 rounded-full bg-blue-50 text-[#1e3a8a] flex items-center justify-center">
-                        <ItemIcon size={14} />
-                      </div>
-                      <div>
-                        <p className="text-[13px] text-zinc-800 font-medium">{item.name}</p>
-                        <p className="text-[11px] text-zinc-500">{item.category}</p>
-                      </div>
-                    </Link>
-                  );
-                })}
+              <button
+                onClick={() => setIsSearchFocused(!isSearchFocused)}
+                className="text-[#1565C0]"
+              >
+                <Search size={22} />
+              </button>
+
+              {/* SEARCH BOX */}
+              <div
+                className={`absolute right-0 top-[45px] w-[320px] transition-all duration-300 ${
+                  isSearchFocused
+                    ? 'opacity-100 visible translate-y-0'
+                    : 'opacity-0 invisible -translate-y-2'
+                }`}
+              >
+                <div className="bg-white border border-[#ececec] rounded-[16px] p-4 shadow-[0_15px_50px_rgba(0,0,0,0.08)]">
+                  <div className="relative">
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search drivers..."
+                      className="w-full h-[50px] rounded-full border border-[#e5e5e5] pl-12 pr-5 text-[14px] outline-none focus:border-[#1565C0]"
+                    />
+
+                    <Search
+                      size={18}
+                      className="absolute left-4 top-1/2 -translate-y-1/2 text-[#999]"
+                    />
+                  </div>
+
+                  {suggestions.length > 0 && (
+                    <div className="mt-4 space-y-2">
+                      {suggestions.map((item, idx) => {
+                        const ItemIcon =
+                          item.icon === 'Bluetooth'
+                            ? BluetoothIcon
+                            : item.icon;
+
+                        return (
+                          <Link
+                            key={idx}
+                            to={item.path}
+                            className="flex items-center gap-3 p-3 rounded-[12px] hover:bg-[#f8f8f8] transition"
+                          >
+                            <div className="w-10 h-10 rounded-full bg-[#f5f0ff] text-[#1565C0] flex items-center justify-center">
+                              <ItemIcon size={16} />
+                            </div>
+
+                            <div>
+                              <p className="text-[13px] font-medium text-[#222]">
+                                {item.name}
+                              </p>
+
+                              <p className="text-[11px] text-[#888]">
+                                {item.category}
+                              </p>
+                            </div>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Action Button */}
-          <div className="flex items-center gap-4">
+            {/* BUTTON */}
             <Link
               to="/ask"
-              className="hidden sm:inline-flex bg-[#1e3a8a] text-white px-5 py-2 rounded-full text-[13px] font-semibold hover:bg-[#1e40af] transition shadow-md hover:shadow-lg"
+              className="hidden sm:flex items-center justify-center h-[64px] px-10 rounded-[4px] bg-[#1565C0] text-white text-[18px] font-semibold hover:bg-[#5c28be] transition"
             >
-            Learn More
+              Learn More
             </Link>
 
+            {/* MOBILE MENU */}
             <button
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              className="xl:hidden w-10 h-10 rounded-full bg-zinc-50 flex items-center justify-center text-zinc-600 hover:bg-zinc-100 transition"
+              className="xl:hidden text-[#222]"
             >
-              {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              {isMenuOpen ? <X size={28} /> : <Menu size={28} />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* MOBILE MENU */}
       <div
-        className={`xl:hidden fixed inset-0 bg-white z-[60] transition-all duration-500 ease-in-out ${
+        className={`xl:hidden fixed inset-0 bg-white z-[60] transition-all duration-500 ${
           isMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}
       >
-        <div className="p-6 h-full flex flex-col">
-          <div className="flex items-center justify-between mb-10">
-            <img src="/logo-rok.avif" alt="Logo" width="129" height="32" className="h-8 w-auto" />
-            <button
-              onClick={() => setIsMenuOpen(false)}
-              className="w-10 h-10 rounded-full bg-zinc-50 flex items-center justify-center"
-            >
-              <X size={24} />
-            </button>
-          </div>
+        <div className="p-6 flex items-center justify-between border-b border-[#ececec]">
+          <img
+            src="/logo-rok.avif"
+            alt="Logo"
+            className="h-10 w-auto"
+          />
 
-          <div className="space-y-6 overflow-y-auto flex-1">
-            {navLinks.map((link) => (
+          <button
+            onClick={() => setIsMenuOpen(false)}
+            className="text-[#222]"
+          >
+            <X size={28} />
+          </button>
+        </div>
+
+        <div className="p-6 overflow-y-auto h-[calc(100vh-90px)]">
+          <div className="space-y-6">
+            {navLinks.map((link, index) => (
               <Link
-                key={link.name}
+                key={index}
                 to={link.path}
                 onClick={() => setIsMenuOpen(false)}
-                className="block text-2xl font-bold text-zinc-900 hover:text-[#1e3a8a]"
+                className="block text-[20px] font-semibold text-[#222]"
               >
                 {link.name}
               </Link>
             ))}
 
-            <div className="pt-8 border-t border-zinc-100">
-              <p className="text-[11px] uppercase tracking-widest text-[#1e3a8a] font-bold mb-6">
-                Explore Drivers
+            <div className="pt-8 border-t border-[#ececec]">
+              <p className="text-[12px] uppercase tracking-[2px] font-bold text-[#1565C0] mb-5">
+                Drivers
               </p>
-              <div className="grid grid-cols-1 gap-4">
+
+              <div className="space-y-6">
                 {services.map((service, idx) => (
-                  <div key={idx} className="bg-zinc-50 rounded-xl p-4">
-                    <h4 className="text-sm font-bold text-zinc-900 mb-3">{service.subtitle}</h4>
-                    <div className="grid grid-cols-2 gap-2">
+                  <div key={idx}>
+                    <h4 className="text-[15px] font-semibold mb-3">
+                      {service.subtitle}
+                    </h4>
+
+                    <div className="grid grid-cols-2 gap-3">
                       {service.items.map((item, itemIdx) => (
                         <Link
                           key={itemIdx}
                           to={item.path}
                           onClick={() => setIsMenuOpen(false)}
-                          className="text-[12px] text-zinc-500 hover:text-[#1e3a8a]"
+                          className="text-[13px] text-[#666]"
                         >
                           {item.name}
                         </Link>
@@ -364,15 +402,13 @@ const Header = () => {
                 ))}
               </div>
             </div>
-          </div>
 
-          <div className="pt-6 mt-auto border-t border-zinc-100">
             <Link
               to="/ask"
               onClick={() => setIsMenuOpen(false)}
-              className="w-full bg-[#1e3a8a] text-white py-4 rounded-xl flex items-center justify-center font-bold text-lg"
+              className="w-full h-[58px] rounded-[8px] bg-[#1565C0] text-white flex items-center justify-center text-[16px] font-semibold mt-8"
             >
-              Get Driver Information
+              Learn More
             </Link>
           </div>
         </div>

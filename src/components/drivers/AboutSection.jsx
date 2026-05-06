@@ -1,77 +1,80 @@
 import React from "react";
-import { ChevronRight } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ExternalLink } from "lucide-react";
 
 const AboutSection = () => {
-  const points = [
-    "Simple driver learning for everyday users",
-    "Clear information about WiFi, audio, printer, display and USB drivers",
-    "Easy explanations without confusing technical words",
-  ];
-
   return (
-    <section className="w-full bg-white overflow-hidden font-['Poppins']">
-      <div className="relative min-h-[720px] bg-[#1e3a8a] overflow-hidden">
+    <section className="relative w-full bg-[#eef6ff] overflow-hidden font-['Poppins'] py-24 px-6">
+      <div className="absolute inset-0 opacity-[0.35] bg-[linear-gradient(to_right,#bcd8f4_1px,transparent_1px),linear-gradient(to_bottom,#bcd8f4_1px,transparent_1px)] bg-[size:28px_28px]" />
+
+      <div className="relative z-10 max-w-[1600px]   mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
         
-        {/* Decorative Patterns */}
-        <div className="absolute -left-24 -top-24 w-[420px] h-[420px] rounded-full border border-white/10" />
-        <div className="absolute left-10 top-10 w-[260px] h-[260px] rounded-full border border-white/10" />
-        <div className="absolute right-[-160px] top-1/2 -translate-y-1/2 w-[620px] h-[620px] rounded-full bg-[#0d4f8f]" />
-        <div className="absolute right-[-100px] top-1/2 -translate-y-1/2 w-[470px] h-[470px] rounded-full bg-[#1e3a8a]" />
-        <div className="absolute right-10 bottom-10 w-[220px] h-[220px] rounded-full border border-white/10" />
-
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 min-h-[720px]">
-          
-          {/* Left Content */}
-          <div className="flex items-center px-6 md:px-12 lg:px-20 py-20">
-            <div className="max-w-[650px] text-white">
-              <span className="inline-flex items-center bg-white/10 border border-white/15 text-[#b9e6ff] px-5 py-2 rounded-full text-[13px] font-medium mb-7">
-                About Learn Basics Hub
-              </span>
-
-              <h2 className="text-[38px] md:text-[52px] font-semibold leading-tight mb-6">
-                Learn About Computer Drivers in a Simple Way
-              </h2>
-
-              <p className="text-white/80 text-[16px] md:text-[17px] leading-8 mb-8 max-w-[560px]">
-                Learn Basics Hub is made for people who want to understand drivers
-                without heavy technical language. We explain how drivers help
-                your computer work with sound, display, WiFi, printers, USB
-                devices, storage and other connected hardware.
-              </p>
-
-              <div className="space-y-4 mb-10">
-                {points.map((item, index) => (
-                  <div key={index} className="flex items-center gap-4">
-                    <span className="w-8 h-8 rounded-full bg-[#1e3a8a] flex items-center justify-center shrink-0">
-                      <ChevronRight size={18} />
-                    </span>
-                    <p className="text-white/90 text-[15px] md:text-[16px]">
-                      {item}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-             
-            </div>
-          </div>
-
-          {/* Right Image */}
-          <div className="relative min-h-[420px] lg:min-h-full flex items-end justify-center">
-            <div className="absolute bottom-0 right-0 w-full h-[85%] bg-gradient-to-t from-[#1e3a8a] via-transparent to-transparent lg:hidden" />
-
+        {/* LEFT IMAGE */}
+        <div className="relative">
+          <div className="relative overflow-hidden rounded-[22px]">
             <img
-              src="/network.avif"
+              src="/audio.avif"
               alt="Learning about computer drivers"
-              width="1200"
-              height="800"
-              className="relative z-10 w-full h-full object-cover object-center lg:[clip-path:ellipse(72%_88%_at_70%_50%)]"
+              width="720"
+              height="760"
+              className="w-full h-[720px] object-cover rounded-[22px]"
             />
-
-            <div className="absolute inset-0 bg-gradient-to-r from-[#1e3a8a] via-[#1e3a8a]/25 to-transparent" />
           </div>
         </div>
+
+        {/* RIGHT CONTENT */}
+        <div>
+          <span className="inline-flex items-center px-5 py-3 bg-[#1565C0] text-white text-[18px] font-medium rounded-[4px] shadow-md border border-white outline outline-1 outline-[#1565C0] mb-7">
+            About Us
+          </span>
+
+          <h2 className="text-[42px] md:text-[40px] font-extrabold leading-[1.12] text-[#111] mb-7">
+            Welcome to{" "}
+            <span className="relative inline-block text-[#ff951c]">
+              Charming Tutor
+              <span className="absolute left-0 right-0 -bottom-0.5 h-[5px] bg-[#ff951c] rounded-full rotate-[-2deg]" />
+            </span>{" "}
+            Your Driver Learning Partner
+          </h2>
+
+          <p className="text-[#5f4f58] text-[17px] leading-8 max-w-[720px] mb-10">
+            Charming Tutor explains software driver topics in a simple way.
+            You can learn how display, audio, WiFi, printer, USB, Bluetooth,
+            and other drivers help your computer communicate with hardware.
+          </p>
+
+          <div className="space-y-6">
+            <div className="bg-white rounded-[8px] shadow-[0_14px_35px_rgba(0,0,0,0.08)] p-8 flex gap-5">
+              <ExternalLink size={24} className="text-[#1565C0] shrink-0 mt-1" />
+
+              <div>
+                <h3 className="text-[22px] font-bold text-[#111] mb-4">
+                  Simple Driver Explanations
+                </h3>
+
+                <p className="text-[#6b5f66] text-[16px] leading-7">
+                  Read clear guides that explain driver basics without confusing
+                  technical wording or complicated steps.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-[8px] shadow-[0_14px_35px_rgba(0,0,0,0.08)] p-8 flex gap-5">
+              <ExternalLink size={24} className="text-[#1565C0] shrink-0 mt-1" />
+
+              <div>
+                <h3 className="text-[22px] font-bold text-[#111] mb-4">
+                  Main Computer Driver Topics
+                </h3>
+
+                <p className="text-[#6b5f66] text-[16px] leading-7">
+                  Explore learning pages for graphics, sound, internet,
+                  printers, USB devices, storage, and other common driver areas.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
   );

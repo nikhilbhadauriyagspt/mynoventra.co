@@ -27,20 +27,20 @@ const Footer = () => {
 
   const LinkList = ({ title, links }) => (
     <div>
-      <h3 className="text-[18px] font-semibold text-[#1e3a8a] mb-5">
+      <h3 className="text-[22px] font-bold text-[#111] mb-9">
         {title}
       </h3>
 
-      <div className="space-y-3">
+      <div className="space-y-5">
         {links.map((link, index) => (
           <Link
             key={index}
             to={link.path}
-            className="group flex items-center gap-2 text-[#52606d] hover:text-[#1e3a8a] text-[14px] transition"
+            className="group flex items-center gap-2 text-[#4b5563] hover:text-[#1565C0] text-[16px] transition"
           >
             <ArrowRight
-              size={14}
-              className="opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all"
+              size={15}
+              className="text-[#1565C0] opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all"
             />
             {link.name}
           </Link>
@@ -50,81 +50,78 @@ const Footer = () => {
   );
 
   return (
-    <footer className="w-full bg-white font-['Poppins'] border-t border-[#e5edf3]">
-      
-      {/* Full Width Top Area */}
-      <div className="w-full bg-[#f8fbff] border-b border-[#e5edf3]">
-        <div className="w-full px-6 md:px-12 lg:px-24 py-14">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
-            <div className="max-w-[760px]">
-              <Link to="/" className="inline-block mb-5">
-                <img src="/logo-rok.avif" alt="Learn Basics Hub" width="194" height="48" className="h-12 w-auto object-contain" />
-              </Link>
+    <footer className="relative w-full bg-white font-['Poppins'] overflow-hidden border-t border-[#e5e7eb]">
+      {/* Light Grid Background */}
+      <div className="absolute inset-0 opacity-[0.35] bg-[linear-gradient(to_right,#dbeafe_1px,transparent_1px),linear-gradient(to_bottom,#dbeafe_1px,transparent_1px)] bg-[size:28px_28px]" />
 
-              <p className="text-[#52606d] text-[15px] leading-8 max-w-[700px]">
-                Learn Basics Hub is an educational website that explains driver
-                basics, device connections, and everyday computer hardware
-                topics in simple and easy-to-read language.
-              </p>
-            </div>
+      <div className="relative z-10 max-w-[1700px] mx-auto px-6 lg:px-12 pt-10 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-14">
+          
+          {/* Logo + About */}
+          <div>
+            <Link to="/" className="inline-block mb-8">
+              <img
+                src="/logo-rok.avif"
+                alt="Charming Tutor"
+                width="194"
+                height="48"
+                className="h-18 w-auto object-contain"
+              />
+            </Link>
+
+            <p className="text-[#4b5563] text-[16px] leading-8 max-w-[360px] mb-7">
+              Charming Tutor is an educational website that explains driver
+              basics, device connections, and everyday computer hardware
+              topics in simple and easy-to-read language.
+            </p>
 
             <Link
               to="/ask"
-              className="inline-flex items-center justify-center gap-2 bg-[#1e3a8a] text-white px-9 py-4 rounded-full text-[14px] font-semibold hover:bg-[#1e40af] transition shadow-sm w-fit"
+              className="inline-flex items-center justify-center gap-2 bg-[#1565C0] text-white px-7 py-3 rounded-[6px] text-[15px] font-semibold hover:bg-[#0f55a5] transition shadow-sm"
             >
               Learn More
-              <ArrowRight size={18} />
+              <ArrowRight size={17} />
             </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* Full Width Links Area */}
-      <div className="w-full px-6 md:px-12 lg:px-24 py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
-          
-          <div>
-            <div className="w-12 h-12 rounded-2xl bg-[#eef8ff] text-[#1e3a8a] flex items-center justify-center mb-5">
-              <BookOpen size={24} />
-            </div>
-
-            <h3 className="text-[18px] font-semibold text-[#1e3a8a] mb-4">
-              Educational Purpose
-            </h3>
-
-            <p className="text-[#52606d] text-[14px] leading-7 max-w-[360px]">
-              Our content is created for learning and general awareness. We keep
-              driver topics simple, clear, and beginner friendly.
-            </p>
           </div>
 
           <LinkList title="Useful Links" links={quickLinks} />
+
           <LinkList title="Driver Topics" links={driverTopics} />
 
+          {/* Policies + Mail */}
           <div>
             <LinkList title="Policies" links={policies} />
 
-            <div className="mt-8 flex items-start gap-3 text-[#52606d] text-[14px] leading-7">
-              <Mail size={18} className="text-[#1e3a8a] mt-1 shrink-0" />
-              <a
-                href="mailto:info@learnbasicshub.co"
-                className="hover:text-[#1e3a8a] transition"
-              >
-                info@learnbasicshub.co
-              </a>
+            <div className="mt-9 flex items-start gap-5">
+              <div className="w-[58px] h-[58px] rounded-[6px] bg-[#1565C0] text-white flex items-center justify-center shrink-0">
+                <Mail size={24} />
+              </div>
+
+              <div>
+                <h4 className="text-[20px] font-bold text-[#111] mb-1">
+                  Your Email
+                </h4>
+
+                <a
+                  href="mailto:info@charmingtutor.co"
+                  className="text-[#4b5563] text-[15px] hover:text-[#1565C0] transition"
+                >
+                  info@charmingtutor.co
+                </a>
+              </div>
             </div>
+
+           
           </div>
         </div>
-      </div>
 
-      {/* Full Width Bottom Bar */}
-      <div className="w-full bg-white border-t border-[#e5edf3] px-6 md:px-12 lg:px-24 py-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
-          <p className="text-[#52606d] text-[13px]">
-            © {currentYear} Learn Basics Hub. All rights reserved.
+        {/* Bottom */}
+        <div className="mt-5 pt-7 border-t border-[#e5e7eb] flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+          <p className="text-[#4b5563] text-[14px]">
+            © {currentYear} Charming Tutor. All rights reserved.
           </p>
 
-          <p className="text-[#52606d] text-[12px]">
+          <p className="text-[#4b5563] text-[13px]">
             Educational information only. No software downloads or installation services.
           </p>
         </div>

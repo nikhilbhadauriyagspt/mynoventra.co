@@ -1,87 +1,95 @@
-import React from 'react';
-import { CheckCircle2, AlertTriangle, ChevronRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import React from "react";
+import { CheckCircle2, AlertTriangle, ChevronRight, BookOpen } from "lucide-react";
+import { Link } from "react-router-dom";
 
-const DriverPageLayout = ({ 
-  title, 
-  description, 
-  icon: MainIcon, 
-  benefits, 
-  whyItMatters, 
-  commonSigns, 
-  whatItHelpsWith 
+const DriverPageLayout = ({
+  title,
+  description,
+  icon: MainIcon,
+  benefits,
+  whyItMatters,
+  commonSigns,
+  whatItHelpsWith,
 }) => {
   return (
-    <div className="pt-20 bg-white font-['Poppins']">
+    <div className=" bg-white font-['Poppins'] overflow-hidden">
+      
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-white border-b border-zinc-100">
-        <div className="max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-2 min-h-[600px]">
-          <div className="flex items-center px-6 md:px-14 lg:px-20 py-16 md:py-24">
-            <div className="max-w-[650px]">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-[#1e3a8a] text-[12px] font-bold uppercase tracking-wider mb-6">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#1e3a8a]"></span>
-                </span>
-                Driver Category
-              </div>
-              
-              <h1 className="text-[42px] md:text-[68px] font-bold text-[#111827] leading-[1.1] mb-6">
+      <section className="relative bg-white py-24 px-6 overflow-hidden">
+        <div className="absolute inset-0 opacity-[0.35] bg-[linear-gradient(to_right,#dbeafe_1px,transparent_1px),linear-gradient(to_bottom,#dbeafe_1px,transparent_1px)] bg-[size:28px_28px]" />
+
+        <div className="relative z-10 max-w-[1500px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+          <div>
+            <span className="inline-flex px-5 py-3 bg-[#1565C0] text-white rounded-[4px] text-[16px] font-medium mb-7">
+              Driver Learning Topic
+            </span>
+
+            <h1 className="text-[44px] md:text-[64px] font-extrabold text-[#111] leading-[1.08] mb-7">
+              Learn About{" "}
+              <span className="relative inline-block text-[#ff951c]">
                 {title}
-              </h1>
+                <span className="absolute left-0 right-0 -bottom-2 h-[5px] bg-[#ff951c] rounded-full rotate-[-2deg]" />
+              </span>
+            </h1>
 
-              <div className="h-1.5 w-24 bg-[#1e3a8a] rounded-full mb-8"></div>
+            <p className="text-[#5f6470] text-[17px] leading-8 max-w-[720px] mb-9">
+              {description}
+            </p>
 
-              <p className="text-[#4b5563] text-[17px] md:text-[19px] leading-relaxed mb-10 max-w-[580px]">
-                {description}
-              </p>
-
-              <div className="flex flex-wrap gap-4">
-                <Link
-                  to="/ask"
-                  className="inline-flex items-center gap-2 bg-[#1e3a8a] text-white px-8 py-4 rounded-full font-bold shadow-lg hover:bg-[#1e40af] hover:shadow-xl transition-all active:scale-95"
-                >
-                  Learn More
-                  <ChevronRight size={18} />
-                </Link>
-              </div>
-            </div>
+            <Link
+              to="/ask"
+              className="inline-flex items-center gap-3 bg-[#ff951c] text-white px-9 py-4 rounded-[6px] font-semibold hover:bg-[#f1840d] transition"
+            >
+              Learn More <ChevronRight size={18} />
+            </Link>
           </div>
 
-          <div className="relative bg-[#f8fafc] flex items-center justify-center min-h-[400px] lg:min-h-full">
-            <div className="absolute inset-0 opacity-[0.03] pointer-events-none" style={{ backgroundImage: 'radial-gradient(#1e3a8a 1px, transparent 1px)', backgroundSize: '24px 24px' }}></div>
-            <div className="relative">
-              <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] h-[300px] md:w-[450px] md:h-[450px] bg-blue-100/50 rounded-full blur-3xl animate-pulse"></div>
-              <div className="relative z-10 p-12 bg-white rounded-[40px] shadow-2xl border border-blue-50/50">
-                <MainIcon size={180} strokeWidth={1} className="text-[#1e3a8a]" />
-              </div>
+          <div className="relative bg-white rounded-[28px] border border-[#e5e7eb] shadow-[0_22px_60px_rgba(0,0,0,0.08)] p-10 min-h-[430px] flex items-center justify-center">
+            <div className="absolute w-[280px] h-[280px] rounded-full bg-[#eaf3ff]" />
+            <div className="absolute w-[190px] h-[190px] rounded-full border-[18px] border-[#1565C0]/10" />
+
+            <div className="relative z-10 w-[210px] h-[210px] rounded-[34px] bg-[#1565C0] text-white flex items-center justify-center shadow-xl">
+              <MainIcon size={120} strokeWidth={1.3} />
             </div>
           </div>
         </div>
       </section>
 
-      {/* Benefits Section */}
-      <section className="py-24 px-6 md:px-14 lg:px-20 bg-[#f8fafc]">
+      {/* Benefits */}
+      <section className="py-24 px-6 bg-white">
         <div className="max-w-[1400px] mx-auto">
-          <div className="text-center mb-16">
-            <h2 className="text-[32px] md:text-[42px] font-bold text-[#111827] mb-4">Key Benefits</h2>
-            <div className="h-1 w-16 bg-[#1e3a8a] mx-auto rounded-full"></div>
+          <div className="text-center mb-14">
+            <span className="inline-flex px-5 py-3 bg-[#1565C0] text-white rounded-[4px] text-[16px] font-medium mb-7">
+              Key Points
+            </span>
+
+            <h2 className="text-[40px] md:text-[56px] font-extrabold text-[#111] leading-tight">
+              What You Can{" "}
+              <span className="relative inline-block text-[#ff951c]">
+                Learn
+                <span className="absolute left-0 right-0 -bottom-2 h-[5px] bg-[#ff951c] rounded-full rotate-[-2deg]" />
+              </span>
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {benefits.map((item, index) => {
               const BenefitIcon = item.icon || MainIcon;
+
               return (
-                <div key={index} className="group bg-white p-10 rounded-[32px] border border-zinc-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                  <div className="w-16 h-16 rounded-2xl bg-blue-50 text-[#1e3a8a] flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
-                    <BenefitIcon size={32} />
+                <div
+                  key={index}
+                  className="bg-white border border-[#e5e7eb] rounded-[22px] p-9 shadow-[0_18px_45px_rgba(0,0,0,0.07)] hover:-translate-y-2 transition duration-300"
+                >
+                  <div className="w-[76px] h-[76px] rounded-[18px] bg-[#eaf3ff] text-[#1565C0] flex items-center justify-center mb-7">
+                    <BenefitIcon size={34} />
                   </div>
 
-                  <h3 className="text-[22px] font-bold text-[#111827] mb-4 group-hover:text-[#1e3a8a] transition-colors">
+                  <h3 className="text-[23px] font-bold text-[#111] mb-4">
                     {item.title}
                   </h3>
 
-                  <p className="text-[#64748b] text-[15px] leading-relaxed">
+                  <p className="text-[#5f6470] text-[15px] leading-7">
                     {item.desc}
                   </p>
                 </div>
@@ -91,53 +99,59 @@ const DriverPageLayout = ({
         </div>
       </section>
 
-      {/* Detailed Info Section */}
-      <section className="py-24 px-6 md:px-14 lg:px-20 bg-white">
-        <div className="max-w-[1400px] mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
-            <div className="lg:col-span-5">
-              <div className="sticky top-32">
-                <h2 className="text-[36px] md:text-[48px] font-bold text-[#111827] leading-tight mb-6">
-                  {whyItMatters.title || `Why ${title} Matter`}
-                </h2>
-                <div className="h-1.5 w-20 bg-[#1e3a8a] rounded-full mb-8"></div>
-                <p className="text-[#4b5563] text-[18px] leading-relaxed italic border-l-4 border-blue-100 pl-6 py-2">
-                  {whyItMatters.text}
-                </p>
+      {/* Detail Section */}
+      <section className="py-24 px-6 bg-[#f8fbff]">
+        <div className="max-w-[1400px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          
+          <div className="bg-white rounded-[24px] p-9 md:p-10 border border-[#dbeafe] shadow-[0_14px_35px_rgba(0,0,0,0.06)]">
+            <BookOpen className="text-[#1565C0] mb-6" size={42} />
+
+            <h2 className="text-[36px] md:text-[48px] font-extrabold text-[#111] leading-tight mb-6">
+              {whyItMatters.title || `Why ${title} Matters`}
+            </h2>
+
+            <p className="text-[#5f6470] text-[17px] leading-8">
+              {whyItMatters.text}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-8">
+            <div className="bg-white rounded-[24px] p-9 border border-[#dbeafe] shadow-[0_14px_35px_rgba(0,0,0,0.06)]">
+              <div className="w-[64px] h-[64px] rounded-[16px] bg-[#fff3e0] text-[#ff951c] flex items-center justify-center mb-6">
+                <AlertTriangle size={30} />
               </div>
+
+              <h3 className="text-[28px] font-extrabold text-[#111] mb-6">
+                Common Signs
+              </h3>
+
+              <ul className="space-y-4">
+                {commonSigns.map((sign, idx) => (
+                  <li key={idx} className="flex items-start gap-3 text-[#5f6470] text-[15px] leading-7">
+                    <span className="mt-2 w-2 h-2 rounded-full bg-[#ff951c] shrink-0" />
+                    {sign}
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="bg-white p-8 md:p-10 rounded-[32px] border border-zinc-100 shadow-sm">
-                <div className="w-14 h-14 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mb-6">
-                  <AlertTriangle size={28} />
-                </div>
-                <h3 className="text-[24px] font-bold text-[#111827] mb-6">Common Signs</h3>
-                <ul className="space-y-4">
-                  {commonSigns.map((sign, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-[#64748b] text-[15px]">
-                      <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0"></div>
-                      <span>{sign}</span>
-                    </li>
-                  ))}
-                </ul>
+            <div className="bg-white rounded-[24px] p-9 border border-[#dbeafe] shadow-[0_14px_35px_rgba(0,0,0,0.06)]">
+              <div className="w-[64px] h-[64px] rounded-[16px] bg-[#eaf3ff] text-[#1565C0] flex items-center justify-center mb-6">
+                <CheckCircle2 size={30} />
               </div>
 
-              <div className="bg-white p-8 md:p-10 rounded-[32px] border border-zinc-100 shadow-sm">
-                <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-6">
-                  <CheckCircle2 size={28} />
-                </div>
-                <h3 className="text-[24px] font-bold text-[#111827] mb-6">What It Helps With</h3>
-                <p className="text-[#64748b] text-[15px] leading-relaxed">
-                  {whatItHelpsWith}
-                </p>
-              </div>
+              <h3 className="text-[28px] font-extrabold text-[#111] mb-5">
+                What It Helps With
+              </h3>
+
+              <p className="text-[#5f6470] text-[16px] leading-8">
+                {whatItHelpsWith}
+              </p>
             </div>
           </div>
+
         </div>
       </section>
-
-     
     </div>
   );
 };
