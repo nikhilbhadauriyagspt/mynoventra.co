@@ -7,13 +7,14 @@ const WebcamDriver = () => {
     title: 'Webcam Drivers',
     description: 'Webcam drivers help your computer communicate with your camera device. They support video capture, smooth streaming, and proper camera functionality.',
     icon: Webcam,
+    image: '/webcam.avif',
     benefits: [
       { title: 'Clear Video Capture', desc: 'Helps your system capture video with proper clarity and detail.', icon: Webcam },
       { title: 'Smooth Streaming', desc: 'Supports stable video during calls and recordings.', icon: Webcam },
       { title: 'Camera Recognition', desc: 'Ensures your system detects and uses the camera correctly.', icon: Webcam },
     ],
     whyItMatters: {
-      text: 'Webcam drivers help your system manage camera access and ensure smooth video functionality across different applications.'
+      text: 'Webcam drivers enable your operating system to communicate effectively with your camera hardware, facilitating high-quality video capture and streaming. They manage the technical parameters of the image sensor, such as exposure, focus, and frame rate, to ensure a clear and stable visual experience during video calls or recordings. Outdated or faulty webcam drivers can lead to issues like grainy video, unexpected freezes, or applications being unable to detect the camera, which can significantly disrupt your communication.'
     },
     commonSigns: [
       'Camera not detected by the system',

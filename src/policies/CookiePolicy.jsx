@@ -7,31 +7,26 @@ const CookiePolicy = () => {
   }, []);
 
   return (
-    <div className="bg-white min-h-screen pt-44 pb-24 font-sans text-zinc-600">
-      <div className="container mx-auto px-6 max-w-4xl">
+    <div className="bg-white min-h-screen pt-32 pb-24 font-sans text-zinc-600">
+      <div className="max-w-4xl mx-auto px-6">
         {/* Heading */}
-        <div className="mb-16">
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-8 h-[1.5px] bg-blue-600 rounded-full" />
-            <span className="text-[11px] font-black text-blue-600 tracking-[0.3em] uppercase">
-              Policy Center
-            </span>
-          </div>
-          <h1 className="text-4xl md:text-5xl font-black text-zinc-900 uppercase leading-tight mb-6">
-            Cookie Policy
+        <div className="mb-12">
+          <span className="text-[#0074d9] text-[15px] font-medium mb-4 block">Cookie Policy</span>
+          <h1 className="text-4xl md:text-5xl font-semibold text-zinc-800 leading-tight mb-4">
+            How We Use Cookies
           </h1>
-          <p className="text-zinc-400 text-sm font-bold uppercase tracking-widest">Last Updated: April 28, 2026</p>
+          <p className="text-zinc-500 text-sm">Last updated: May 7, 2026</p>
         </div>
 
         <div className="space-y-12 leading-relaxed text-[15px]">
           <section className="space-y-6">
             <p>
-              This Cookie Policy explains how <strong>Charming Tutor</strong> (“Company,” “we,” “us,” or “our”) uses cookies and similar tracking technologies when you visit our website <a href="http://charmingtutor.co/" className="text-blue-600 font-bold hover:underline">http://charmingtutor.co/</a> (the “Website”). This policy should be read together with our <Link to="/privacy-policy" className="text-blue-600 font-bold hover:underline uppercase">PRIVACY POLICY</Link> and <Link to="/terms-of-service" className="text-blue-600 font-bold hover:underline uppercase">TERMS OF SERVICE</Link>.
+              This Cookie Policy explains how <strong>My Noventra</strong> (“Company,” “we,” “us,” or “our”) uses cookies and similar tracking technologies when you visit our website <a href="http://mynoventra.co/" className="text-[#0074d9] font-semibold hover:underline">http://mynoventra.co/</a> (the “Website”). This policy should be read together with our <Link to="/privacy-policy" className="text-[#0074d9] font-semibold hover:underline">Privacy Policy</Link> and <Link to="/terms-of-service" className="text-[#0074d9] font-semibold hover:underline">Terms of Service</Link>.
             </p>
           </section>
 
           <section className="space-y-6">
-            <h2 className="text-2xl font-black text-zinc-900 uppercase">1. What Are Cookies?</h2>
+            <h2 className="text-2xl font-semibold text-zinc-800">1. What Are Cookies?</h2>
             <p>
               Cookies are small text files that are placed on your device (computer, smartphone, tablet) when you visit a website. Cookies help websites function efficiently, enhance user experience, and provide information to website owners about how visitors interact with the site.
             </p>
@@ -39,8 +34,8 @@ const CookiePolicy = () => {
           </section>
 
           <section className="space-y-6">
-            <h2 className="text-2xl font-black text-zinc-900 uppercase">2. How We Use Cookies</h2>
-            <p>Charming Tutor uses cookies and similar technologies to:</p>
+            <h2 className="text-2xl font-semibold text-zinc-800">2. How We Use Cookies</h2>
+            <p>My Noventra uses cookies and similar technologies to:</p>
             <ul className="list-disc pl-10 space-y-4">
               <li>Ensure the Website functions properly</li>
               <li>Maintain security and prevent fraudulent activity</li>
@@ -49,49 +44,49 @@ const CookiePolicy = () => {
               <li>Improve our services and user experience</li>
             </ul>
             <p>
-              Cookies may collect technical information such as IP address, browser type, device information, and browsing behavior, as described in our <Link to="/privacy-policy" className="text-blue-600 font-bold hover:underline uppercase">PRIVACY POLICY</Link>.
+              Cookies may collect technical information such as IP address, browser type, device information, and browsing behavior, as described in our <Link to="/privacy-policy" className="text-[#0074d9] font-semibold hover:underline">Privacy Policy</Link>.
             </p>
           </section>
 
           <section className="space-y-8">
-            <h2 className="text-2xl font-black text-zinc-900 uppercase">3. Types of Cookies We Use</h2>
+            <h2 className="text-2xl font-semibold text-zinc-800">3. Types of Cookies We Use</h2>
             <div className="space-y-8">
               <div className="space-y-3">
-                <p className="font-black text-zinc-900 uppercase text-sm tracking-widest">a) Essential Cookies</p>
+                <p className="font-semibold text-zinc-800 text-sm tracking-wide">a) Essential Cookies</p>
                 <p>These cookies are strictly necessary for the Website to operate correctly. They enable core functionality such as security, page navigation, and access to essential features. Without these cookies, the Website may not function properly.</p>
               </div>
 
               <div className="space-y-3">
-                <p className="font-black text-zinc-900 uppercase text-sm tracking-widest">b) Performance and Analytics Cookies</p>
+                <p className="font-semibold text-zinc-800 text-sm tracking-wide">b) Performance and Analytics Cookies</p>
                 <p>These cookies help us understand how visitors interact with our Website by collecting aggregated and anonymized information. This allows us to measure performance, identify errors, and improve Website functionality.</p>
               </div>
 
               <div className="space-y-3">
-                <p className="font-black text-zinc-900 uppercase text-sm tracking-widest">c) Functional Cookies</p>
+                <p className="font-semibold text-zinc-800 text-sm tracking-wide">c) Functional Cookies</p>
                 <p>Functional cookies allow the Website to remember choices you make, such as language preferences or region, to provide a more personalized experience.</p>
               </div>
 
               <div className="space-y-3">
-                <p className="font-black text-zinc-900 uppercase text-sm tracking-widest">d) Advertising and Third-Party Cookies</p>
+                <p className="font-semibold text-zinc-800 text-sm tracking-wide">d) Advertising and Third-Party Cookies</p>
                 <p>
-                  We may allow trusted third-party service providers to place cookies on our Website for analytics or advertising purposes. These cookies may be used to deliver relevant advertisements and measure campaign effectiveness, subject to applicable laws and user consent where required as per our <Link to="/privacy-policy" className="text-blue-600 font-bold hover:underline uppercase">PRIVACY POLICY</Link>.
+                  We may allow trusted third-party service providers to place cookies on our Website for analytics or advertising purposes. These cookies may be used to deliver relevant advertisements and measure campaign effectiveness, subject to applicable laws and user consent where required as per our <Link to="/privacy-policy" className="text-[#0074d9] font-semibold hover:underline">Privacy Policy</Link>.
                 </p>
               </div>
             </div>
           </section>
 
           <section className="space-y-6">
-            <h2 className="text-2xl font-black text-zinc-900 uppercase">4. Third-Party Tracking Technologies</h2>
+            <h2 className="text-2xl font-semibold text-zinc-800">4. Third-Party Tracking Technologies</h2>
             <p>
               We may use third-party services such as Google Analytics to analyze Website usage and traffic patterns. These third parties may use cookies or similar technologies to collect information about your online activities across different websites.
             </p>
             <p>
-              You can learn more about Google’s data practices by visiting Google’s Privacy & Terms page or opt out using Google’s opt-out tools, as referenced in our <Link to="/privacy-policy" className="text-blue-600 font-bold hover:underline uppercase">PRIVACY POLICY</Link>.
+              You can learn more about Google’s data practices by visiting Google’s Privacy & Terms page or opt out using Google’s opt-out tools, as referenced in our <Link to="/privacy-policy" className="text-[#0074d9] font-semibold hover:underline">Privacy Policy</Link>.
             </p>
           </section>
 
           <section className="space-y-6">
-            <h2 className="text-2xl font-black text-zinc-900 uppercase">5. Your Cookie Choices and Controls</h2>
+            <h2 className="text-2xl font-semibold text-zinc-800">5. Your Cookie Choices and Controls</h2>
             <p>
               You have the right to accept or reject cookies. Most web browsers automatically accept cookies, but you can usually modify your browser settings to decline cookies or alert you when cookies are being sent.
             </p>
@@ -100,29 +95,29 @@ const CookiePolicy = () => {
           </section>
 
           <section className="space-y-6">
-            <h2 className="text-2xl font-black text-zinc-900 uppercase">6. Do Not Track Signals</h2>
+            <h2 className="text-2xl font-semibold text-zinc-800">6. Do Not Track Signals</h2>
             <p>
-              Some browsers offer a “Do Not Track” (DNT) feature. At this time, there is no uniform industry standard for recognizing DNT signals, and Charming Tutor does not currently respond to such signals as detailed in our <Link to="/privacy-policy" className="text-blue-600 font-bold hover:underline uppercase">PRIVACY POLICY</Link>.
+              Some browsers offer a “Do Not Track” (DNT) feature. At this time, there is no uniform industry standard for recognizing DNT signals, and My Noventra does not currently respond to such signals as detailed in our <Link to="/privacy-policy" className="text-[#0074d9] font-semibold hover:underline">Privacy Policy</Link>.
             </p>
           </section>
 
           <section className="space-y-6">
-            <h2 className="text-2xl font-black text-zinc-900 uppercase">7. Updates to This Cookie Policy</h2>
+            <h2 className="text-2xl font-semibold text-zinc-800">7. Updates to This Cookie Policy</h2>
             <p>
               We may update this Cookie Policy from time to time to reflect changes in technology, legal requirements, or our practices. Any updates will be indicated by a revised “Last Updated” date at the top of this policy.
             </p>
           </section>
 
-          <section className="p-10 bg-zinc-900 rounded-[2.5rem] text-white">
-            <h2 className="text-xl font-black uppercase mb-6">8. Learn More</h2>
-            <p className="text-zinc-400 mb-8 text-sm uppercase tracking-widest leading-loose">
+          <section className="p-10 bg-zinc-900 rounded-3xl text-white">
+            <h2 className="text-xl font-semibold mb-6">8. Learn More</h2>
+            <p className="text-zinc-400 mb-8 text-sm leading-loose">
               If you have questions or concerns about this Cookie Policy or our use of cookies, you may Learn More at:
             </p>
-            <p className="text-2xl font-black mb-8">
-              <a href="mailto:info@charmingtutor.co" className="text-white hover:text-blue-400 transition-colors underline">info@charmingtutor.co</a>
+            <p className="text-2xl font-semibold mb-8">
+              <a href="mailto:info@mynoventra.co" className="text-white hover:text-blue-400 transition-colors underline">info@mynoventra.co</a>
             </p>
-            <p className="text-zinc-500 text-[10px] font-black uppercase tracking-[0.2em]">
-              Charming Tutor &bull; User Privacy Division
+            <p className="text-zinc-500 text-[10px] font-medium uppercase tracking-[0.2em]">
+              My Noventra &bull; User Privacy Division
             </p>
           </section>
         </div>

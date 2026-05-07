@@ -1,17 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { X, Cookie, ShieldCheck, ArrowRight, ExternalLink } from 'lucide-react';
+import { X, Cookie } from 'lucide-react';
 
 const CookieConsent = () => {
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    // Check if user has already accepted or declined
     const consent = localStorage.getItem('cookie-consent');
     if (!consent) {
       const timer = setTimeout(() => {
         setIsVisible(true);
-      }, 2000); // Show after 2 seconds
+      }, 2000);
       return () => clearTimeout(timer);
     }
   }, []);
@@ -21,73 +20,40 @@ const CookieConsent = () => {
     setIsVisible(false);
   };
 
-  const handleDecline = () => {
-    localStorage.setItem('cookie-consent', 'declined');
-    setIsVisible(false);
-  };
-
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-6 left-6 right-6 md:left-auto md:right-10 md:max-w-[500px] z-[100] animate-in fade-in slide-in-from-bottom-10 duration-700">
-      <div className="bg-[#1e3a8a] text-white p-6 md:p-8 rounded-[32px] shadow-[0_20px_50px_rgba(0,0,0,0.3)] border border-white/10 relative overflow-hidden">
-        {/* Background Decor */}
-        <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl"></div>
-        
-        <div className="relative z-10">
-          <div className="flex items-center gap-4 mb-5">
-            <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-blue-200">
-              <Cookie size={26} />
-            </div>
-            <div>
-              <h3 className="text-[18px] font-bold">Privacy Control</h3>
-              <p className="text-blue-200 text-[11px] font-medium uppercase tracking-widest">Cookie Policy & Terms</p>
-            </div>
-            <button 
-              onClick={() => setIsVisible(false)}
-              className="ml-auto text-white/50 hover:text-white transition-colors"
-              aria-label="Close"
-            >
-              <X size={20} />
-            </button>
+    <div className="fixed bottom-0 left-0 right-0 z-[100] bg-white border-t border-[#eeeeee] shadow-[0_-10px_40px_rgba(0,0,0,0.08)] animate-in fade-in slide-in-from-bottom-full duration-700">
+      <div className="max-w-[1700px] mx-auto px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="flex items-center gap-4">
+          <div className="hidden sm:flex w-10 h-10 rounded-full bg-[#f4f9ff] text-[#0074d9] items-center justify-center shrink-0">
+            <Cookie size={20} />
           </div>
+          <p className="text-[14px] text-[#526477] leading-relaxed max-w-[900px]">
+            We use cookies to enhance your experience and analyze our traffic. By clicking "Accept All", you consent to our use of cookies. Learn more in our <Link to="/cookie-policy" className="text-[#0074d9] font-medium hover:underline">Cookie Policy</Link>.
+          </p>
+        </div>
 
-          <div className="mb-8">
-            <p className="text-blue-50 text-[14px] leading-relaxed mb-4">
-              We use cookies to synchronize your experience and analyze our diagnostic traffic. 
-              This helps us provide simple driver education for everyone.
-            </p>
-            <div className="flex flex-wrap gap-4 text-[13px] font-semibold">
-              <Link to="/cookie-policy" className="flex items-center gap-1.5 text-blue-200 hover:text-white transition-colors underline decoration-blue-400/50 underline-offset-4">
-                <ExternalLink size={14} />
-                View Cookie Policy
-              </Link>
-              <Link to="/privacy-policy" className="flex items-center gap-1.5 text-blue-200 hover:text-white transition-colors underline decoration-blue-400/50 underline-offset-4">
-                <ExternalLink size={14} />
-                Privacy Terms
-              </Link>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <button
-              onClick={handleDecline}
-              className="px-6 py-3.5 bg-white/10 text-white rounded-full text-[13px] font-bold hover:bg-white/20 transition-all border border-white/5"
-            >
-              Essential Only
-            </button>
-            <button
-              onClick={handleAccept}
-              className="px-6 py-3.5 bg-white text-[#1e3a8a] rounded-full text-[13px] font-bold hover:bg-blue-50 transition-all shadow-lg hover:shadow-xl active:scale-95"
-            >
-              Accept All
-            </button>
-          </div>
-
-          <div className="mt-6 pt-6 border-t border-white/10 flex items-center justify-center gap-2">
-            <ShieldCheck size={14} className="text-blue-300" />
-            <span className="text-[10px] font-bold text-blue-300 uppercase tracking-[0.2em]">SSL Secured & GDPR Compliant</span>
-          </div>
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            onClick={() => setIsVisible(false)}
+            className="px-6 py-2.5 text-[14px] font-semibold text-[#526477] hover:text-[#1f2937] transition"
+          >
+            Decline
+          </button>
+          <button
+            onClick={handleAccept}
+            className="px-8 py-2.5 bg-[#0074d9] text-white rounded-full text-[14px] font-bold hover:bg-[#005bb5] transition-all shadow-md active:scale-95"
+          >
+            Accept All
+          </button>
+          <button 
+            onClick={() => setIsVisible(false)}
+            className="p-2 text-[#7b8794] hover:text-[#1f2937] transition ml-2 border-l border-[#eeeeee] pl-4"
+            aria-label="Close"
+          >
+            <X size={20} />
+          </button>
         </div>
       </div>
     </div>

@@ -7,13 +7,14 @@ const PrinterDriver = () => {
     title: 'Printer Drivers',
     description: 'Printer drivers help your computer send documents to a printer in a format it can understand. They support proper layout, clear output, and smooth communication between your system and the printer.',
     icon: Printer,
+    image: '/printer.avif',
     benefits: [
       { title: 'Accurate Printing', desc: 'Helps documents print with correct layout, text, and formatting.', icon: Printer },
       { title: 'Smooth Print Jobs', desc: 'Supports proper handling of multiple or large print tasks.', icon: Printer },
       { title: 'Device Features', desc: 'Enables options like paper size, quality settings, and basic controls.', icon: Printer },
     ],
     whyItMatters: {
-      text: 'Printer drivers help your system communicate clearly with your printer, ensuring documents are printed correctly and consistently.'
+      text: 'Printer drivers act as the specialized translators that convert digital documents from your computer into a language that your specific printer model can understand. They manage complex settings such as page layout, color calibration, and print resolution to ensure that the physical output matches your digital file exactly. Maintaining the correct printer drivers is essential for avoiding common issues like garbled text, incorrect formatting, or the system\'s failure to recognize the printer on the network.'
     },
     commonSigns: [
       'Printer not responding or showing offline',

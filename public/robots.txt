@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://charmingtutor.co/sitemap.xml
+Sitemap: https://mynoventra.co/sitemap.xml
 
 
